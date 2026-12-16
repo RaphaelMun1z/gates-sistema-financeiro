@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" role="img" aria-labelledby="title desc">
+  <title id="title">Gates Financeiro — Entidades de negócio</title>
+  <desc id="desc">Diagrama de classes das entidades de negócio do backend, em português do Brasil, com relacionamentos ortogonais e sem linhas cruzadas.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#176b4d"/>
+    </marker>
+    <style>
+      .bg{fill:#f7faf9}.title{font:700 32px Consolas,monospace;fill:#123b5d}.subtitle{font:16px Arial,sans-serif;fill:#4a5b65}
+      .box{fill:#fff;stroke:#164d6d;stroke-width:2;rx:10}.head{fill:#164d6d}.entity{font:700 19px Consolas,monospace;fill:#fff;text-anchor:middle}.attr{font:15px Consolas,monospace;fill:#1d313c}.line{fill:none;stroke:#176b4d;stroke-width:2.2;marker-end:url(#arrow)}
+      .rel{font:14px Consolas,monospace;fill:#176b4d;font-weight:700}.note{fill:#eef7f2;stroke:#176b4d;stroke-width:1.7;rx:10}.note-title{font:700 16px Arial,sans-serif;fill:#176b4d}.note-text{font:14px Arial,sans-serif;fill:#29434e}
+      .section{font:700 16px Arial,sans-serif;fill:#58717c;letter-spacing:1px}.pk{fill:#a86d08;font-weight:700}
+    </style>
+  </defs>
+
+  <rect class="bg" width="1800" height="1180"/>
+  <text class="title" x="900" y="45" text-anchor="middle">Gates Financeiro — Entidades de negócio</text>
+  <text class="subtitle" x="900" y="74" text-anchor="middle">Modelo de domínio persistido • pt-BR • relacionamentos ortogonais</text>
+
+  <text class="section" x="55" y="115">IDENTIDADE E PREFERÊNCIAS</text>
+  <text class="section" x="55" y="405">CADASTROS FINANCEIROS</text>
+  <text class="section" x="55" y="735">MOVIMENTAÇÃO E PLANEJAMENTO</text>
+
+  <!-- Usuário -->
+  <g transform="translate(55 140)">
+    <rect class="box" width="300" height="205"/>
+    <rect class="head" width="300" height="45" rx="10"/>
+    <rect class="head" y="35" width="300" height="10"/>
+    <text class="entity" x="150" y="29">Usuário</text>
+    <text class="attr" x="18" y="73"><tspan class="pk">id</tspan> : número</text>
+    <text class="attr" x="18" y="99">e-mail : texto</text>
+    <text class="attr" x="18" y="125">senhaHash : texto</text>
+    <text class="attr" x="18" y="151">criadoEm : data</text>
+  </g>
+
+  <!-- Preferência -->
+  <g transform="translate(430 140)">
+    <rect class="box" width="395" height="245"/>
+    <rect class="head" width="395" height="45" rx="10"/><rect class="head" y="35" width="395" height="10"/>
+    <text class="entity" x="197" y="29">Preferência</text>
+    <text class="attr" x="18" y="73"><tspan class="pk">usuárioId</tspan> : número</text>
+    <text class="attr" x="18" y="99">dataSelecionada : data</text>
+    <text class="attr" x="18" y="125">período : texto</text>
+    <text class="attr" x="18" y="151">visãoAtual : texto</text>
+    <text class="attr" x="18" y="177">tema : texto</text>
+    <text class="attr" x="18" y="203">tipoDeGráficoDeCategoria : texto</text>
+    <text class="attr" x="18" y="229">revisão : número</text>
+  </g>
+
+  <!-- Nota de ownership -->
+  <g transform="translate(930 150)">
+    <rect class="note" width="780" height="170"/>
+    <text class="note-title" x="22" y="32">Regra de pertencimento</text>
+    <text class="note-text" x="22" y="65">Cada Categoria, Banco, Cartão, Lançamento, Orçamento</text>
+    <text class="note-text" x="22" y="90">e Meta Financeira pertence a um Usuário por meio de usuárioId.</text>
+    <text class="note-text" x="22" y="126">Cardinalidade: Usuário 1 ───────── 0..* entidade de negócio.</text>
+    <text class="note-text" x="22" y="151">A associação é exibida uma vez nesta regra para não cruzar o diagrama.</text>
+  </g>
+
+  <!-- Categoria -->
+  <g transform="translate(55 430)">
+    <rect class="box" width="300" height="220"/>
+    <rect class="head" width="300" height="45" rx="10"/><rect class="head" y="35" width="300" height="10"/>
+    <text class="entity" x="150" y="29">Categoria</text>
+    <text class="attr" x="18" y="73"><tspan class="pk">id</tspan> : texto</text>
+    <text class="attr" x="18" y="99">usuárioId : número</text>
+    <text class="attr" x="18" y="125">tipo : texto</text>
+    <text class="attr" x="18" y="151">nome : texto</text>
+    <text class="attr" x="18" y="177">cor : texto</text>
+    <text class="attr" x="18" y="203">ícone : texto</text>
+  </g>
+
+  <!-- Banco -->
+  <g transform="translate(430 430)">
+    <rect class="box" width="300" height="160"/>
+    <rect class="head" width="300" height="45" rx="10"/><rect class="head" y="35" width="300" height="10"/>
+    <text class="entity" x="150" y="29">Banco</text>
+    <text class="attr" x="18" y="73"><tspan class="pk">id</tspan> : texto</text>
+    <text class="attr" x="18" y="99">usuárioId : número</text>
+    <text class="attr" x="18" y="125">nome : texto</text>
+  </g>
+
+  <!-- Cartão -->
+  <g transform="translate(805 430)">
+    <rect class="box" width="365" height="245"/>
+    <rect class="head" width="365" height="45" rx="10"/><rect class="head" y="35" width="365" height="10"/>
+    <text class="entity" x="182" y="29">Cartão</text>
+    <text class="attr" x="18" y="73"><tspan class="pk">id</tspan> : texto</text>
+    <text class="attr" x="18" y="99">usuárioId : número</text>
+    <text class="attr" x="18" y="125">bancoId : texto</text>
+    <text class="attr" x="18" y="151">nome : texto</text>
+    <text class="attr" x="18" y="177">tipo : texto</text>
+    <text class="attr" x="18" y="203">limiteDeCrédito : decimal</text>
+    <text class="attr" x="18" y="229">diaDeFechamento / diaDeVencimento : número</text>
+  </g>
+
+  <!-- Lançamento -->
+  <g transform="translate(55 760)">
+    <rect class="box" width="480" height="350"/>
+    <rect class="head" width="480" height="45" rx="10"/><rect class="head" y="35" width="480" height="10"/>
+    <text class="entity" x="240" y="29">Lançamento</text>
+    <text class="attr" x="18" y="73"><tspan class="pk">id</tspan> : texto</text>
+    <text class="attr" x="18" y="99">usuárioId : número</text>
+    <text class="attr" x="18" y="125">tipo / descrição : texto</text>
+    <text class="attr" x="18" y="151">valor : decimal</text>
+    <text class="attr" x="18" y="177">data : data</text>
+    <text class="attr" x="18" y="203">categoria : texto</text>
+    <text class="attr" x="18" y="229">bancoId / contaLegada : texto</text>
+    <text class="attr" x="18" y="255">métodoDePagamento : texto</text>
+    <text class="attr" x="18" y="281">cartãoId : texto</text>
+    <text class="attr" x="18" y="307">recorrente : booleano</text>
+    <text class="attr" x="18" y="333">parcelamento / observações : texto</text>
+  </g>
+
+  <!-- Orçamento -->
+  <g transform="translate(625 800)">
+    <rect class="box" width="300" height="185"/>
+    <rect class="head" width="300" height="45" rx="10"/><rect class="head" y="35" width="300" height="10"/>
+    <text class="entity" x="150" y="29">Orçamento</text>
+    <text class="attr" x="18" y="73"><tspan class="pk">id</tspan> : número</text>
+    <text class="attr" x="18" y="99">usuárioId : número</text>
+    <text class="attr" x="18" y="125">categoriaId : texto</text>
+    <text class="attr" x="18" y="151">valor : decimal</text>
+  </g>
+
+  <!-- Meta -->
+  <g transform="translate(1015 760)">
+    <rect class="box" width="350" height="220"/>
+    <rect class="head" width="350" height="45" rx="10"/><rect class="head" y="35" width="350" height="10"/>
+    <text class="entity" x="175" y="29">Meta Financeira</text>
+    <text class="attr" x="18" y="73"><tspan class="pk">id</tspan> : texto</text>
+    <text class="attr" x="18" y="99">usuárioId : número</text>
+    <text class="attr" x="18" y="125">nome / categoria : texto</text>
+    <text class="attr" x="18" y="151">valorAlvo : decimal</text>
+    <text class="attr" x="18" y="177">valorGuardado : decimal</text>
+    <text class="attr" x="18" y="203">vencimento : data</text>
+  </g>
+
+  <!-- Aporte -->
+  <g transform="translate(1450 800)">
+    <rect class="box" width="295" height="185"/>
+    <rect class="head" width="295" height="45" rx="10"/><rect class="head" y="35" width="295" height="10"/>
+    <text class="entity" x="147" y="29">Aporte da Meta</text>
+    <text class="attr" x="18" y="73"><tspan class="pk">id</tspan> : texto</text>
+    <text class="attr" x="18" y="99">metaId : texto</text>
+    <text class="attr" x="18" y="125">valor : decimal</text>
+    <text class="attr" x="18" y="151">data : data</text>
+    <text class="attr" x="18" y="177">rótulo : texto</text>
+  </g>
+
+  <!-- Relaciones, todas ortogonais e em corredores independentes -->
+  <path class="line" d="M355 242 H430"/>
+  <text class="rel" x="366" y="228">1</text><text class="rel" x="398" y="228">0..1</text>
+
+  <path class="line" d="M730 510 H805"/>
+  <text class="rel" x="741" y="495">1</text><text class="rel" x="770" y="495">0..*</text>
+  <text class="rel" x="744" y="530">possui</text>
+
+  <path class="line" d="M355 540 H405 V700 H575 V865 H625"/>
+  <text class="rel" x="370" y="528">1</text><text class="rel" x="585" y="850">0..*</text><text class="rel" x="432" y="687">classifica</text>
+
+  <path class="line" d="M730 550 H760 V720 H570 V900 H535"/>
+  <text class="rel" x="742" y="568">1</text><text class="rel" x="542" y="888">0..*</text><text class="rel" x="768" y="708">referencia</text>
+
+  <path class="line" d="M987 675 V710 H880 V730 H535 V950"/>
+  <text class="rel" x="998" y="700">1</text><text class="rel" x="547" y="938">0..*</text><text class="rel" x="896" y="698">usa</text>
+
+  <path class="line" d="M355 525 H385 V780 H625 V890"/>
+  <text class="rel" x="400" y="768">1</text><text class="rel" x="598" y="883">0..*</text><text class="rel" x="405" y="798">define</text>
+
+  <path class="line" d="M1190 870 H1450"/>
+  <text class="rel" x="1200" y="855">1</text><text class="rel" x="1418" y="855">0..*</text><text class="rel" x="1265" y="892">possui</text>
+
+  <!-- Regra de domínio sobre ownership sem linhas cruzadas -->
+  <path class="line" d="M205 345 V390"/>
+  <text class="rel" x="220" y="375">proprietário</text>
+  <rect class="note" x="55" y="1140" width="1690" height="25"/>
+  <text class="note-text" x="70" y="1158">Observação: Sessão e Token de Recuperação são técnicos; Fatura é uma visão derivada do frontend; ambos foram excluídos deste diagrama de entidades de negócio.</text>
+</svg>
